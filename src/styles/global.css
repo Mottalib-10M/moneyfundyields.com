@@ -133,9 +133,18 @@ header nav[aria-label] { background:#0A3161 !important; border-bottom:5px solid 
 header nav[aria-label] :is(a,span,button,summary,svg):not(#mobile-menu *):not(.nav-dropdown-panel *) { color:#fff !important; }
 header nav[aria-label] a[class*="border"]:not(#mobile-menu *):not(.nav-dropdown-panel *) { border-color:rgba(255,255,255,.8) !important; background:transparent !important; }
 header nav[aria-label] img { background:#fff; border-radius:8px; padding:2px; }
+/* Bouton du menu survolé ou ouvert : voile clair sous le texte blanc (hover:bg-navy-50 d'origine = blanc sur blanc). */
+header nav[aria-label] .nav-dropdown-trigger:is(:hover,:focus-visible,[aria-expanded="true"]), header nav[aria-label] .nav-dropdown:hover > .nav-dropdown-trigger, header nav[aria-label] > div > div > a:hover { background:rgba(255,255,255,.14) !important; }
 header nav[aria-label] .nav-dropdown-panel, header nav[aria-label] #mobile-menu { background:#fff !important; }
 header nav[aria-label] :is(.nav-dropdown-panel, #mobile-menu) :is(a,span,button,p,li,summary) { color:#0F172A !important; }
 /* Bandeau héros pleine largeur : H1 et chapeau en blanc */
+/* Un seul conteneur peint (recette « bandeau unique », 2026-11-29) : [data-bandeau] porte fil d'Ariane, titre et chapeau sur toutes les pages ; le <header> du titre n'y peint plus rien (le fil d'Ariane restait gris sur un ruban blanc au-dessus). */
+main [data-bandeau] { background:#0A3161; }
+main [data-bandeau] > div > :is(header,div:not(.mx-auto):not(.prose)):has(> h1) { background:transparent !important; border-image:none !important; padding-top:0 !important; padding-bottom:.5rem !important; }
+/* premier écran (check-premier-ecran) : le simulateur ou les pastilles suivent le bandeau sans double marge */
+main [data-bandeau] + div:has(> :is(nav[data-chrome], astro-island, [data-outil]):first-child) { padding-top:.5rem; }
+main [data-bandeau] nav[aria-label] :is(a,span,li), main [data-bandeau] > div > div > p, main [data-bandeau] > div > div > p * { color:#fff !important; }
+main [data-bandeau] nav[aria-label] a { text-decoration:underline; text-decoration-color:rgba(255,255,255,.6); text-underline-offset:3px; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) { background:#0A3161 !important; border-image:linear-gradient(#0A3161 0 0) fill 0 / 0 / 4rem 100vmax 0; margin-bottom:0 !important; padding-top:1.25rem !important; padding-bottom:1.5rem !important; border-style:solid !important; border-width:0 !important; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) :is(h1,p,li,span,small,strong,em,time,label,a,dt,dd,b,i) { color:#fff !important; }
 main :is(header,div:not(.mx-auto):not(.prose)):has(> h1) a { text-decoration:underline; text-decoration-color:#B31942; text-decoration-thickness:2px; }
@@ -160,7 +169,7 @@ main h3:not([data-outil] h3) { color:#0A3161; }
 /* Boutons pleins, liens soulignés de couleur */
 main button[type="submit"], main :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"]), main :is(a,button)[class*="bg-brand"], main :is(a,button)[class*="bg-primary"] { background:#B31942 !important; color:#FFFFFF !important; border-color:#B31942 !important; border-radius:10px !important; font-weight:700; }
 main button[type="submit"]:hover, main :is(a,button):is([class~="bg-accent-600"],[class~="bg-accent-700"]):hover { background:#981538 !important; }
-main :is(.prose a, p > a, li > a):not([class*="bg-"]):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) *) { color:#0A3161 !important; text-decoration:underline; text-decoration-color:#B31942; text-decoration-thickness:2px; text-underline-offset:3px; }
+main :is(.prose a, p > a, li > a):not([class*="bg-"]):not([data-bandeau] *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) *):not(:is(header,div:not(.mx-auto):not(.prose)):has(> h1) ~ :not([data-outil]):not([data-outil] ~ *):not(:has([data-outil])):has(~ :is([data-outil], astro-island:has([data-outil]))) *) { color:#0A3161 !important; text-decoration:underline; text-decoration-color:#B31942; text-decoration-thickness:2px; text-underline-offset:3px; }
 /* Encadrés et tableaux */
 main .bg-accent-50 { background:#EBEFF2 !important; border-left:6px solid #B31942; }
 main table thead th { color:#0A3161 !important; border-bottom-color:transparent !important; box-shadow:inset 0 -3px 0 #B31942; background:#EBEFF2 !important; }
@@ -183,7 +192,9 @@ main > div.mx-auto > h1 + p * { color:#fff !important; }
 /* check-premier-ecran : titre et chapeau posés dans le conteneur, bandeau resserré ; un vrai blanc sous le bandeau ; pastilles sur une ligne défilante sur téléphone */
 main > div.mx-auto > h1 { padding-top:0 !important; padding-bottom:.25rem !important; }
 main > div.mx-auto > h1 + p { padding-top:0 !important; padding-bottom:1rem !important; }
-main > div.mx-auto > h1 + p + nav[data-chrome] { margin-top:.75rem; }
+main > div.mx-auto > nav[data-chrome]:first-child { margin-top:.75rem; }
 main > div.mx-auto > p[data-chrome] + div [data-outil]:not([data-outil] *) { margin-top:.75rem !important; }
-@media (max-width: 639px) { main > div.mx-auto > h1 + p + nav[data-chrome] { flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; } main > div.mx-auto > h1 + p + nav[data-chrome] > a { flex:none; } }
+@media (max-width: 639px) { main > div.mx-auto > nav[data-chrome]:first-child { flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; } main > div.mx-auto > nav[data-chrome]:first-child > a { flex:none; } }
 /* === fin de la charte du pays === */
+/* Simulateur : formulaire court collant à côté d'un résultat long (vide de 325 à 409 px sous le formulaire, check-rendu 2026-11-29) ; seulement en deux colonnes et sur un écran assez haut pour le montrer en entier. */
+@media (min-width: 1024px) and (min-height: 700px) { main [data-outil].grid > form, main [data-outil] > .grid > form { position: sticky; top: 5.5rem; align-self: start; } }

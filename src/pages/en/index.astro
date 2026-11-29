@@ -55,9 +55,11 @@ const faqs: FAQItem[] = [
 const jsonLd = [organizationSchema('en'), websiteSchema('en'), webApplicationSchema({ name: 'Money market fund after-tax yield comparator', description, path: '/en/', lang: 'en' }), webPageSchema({ name: title, description, path: '/en/', lang: 'en' }), faqSchema(faqs, 'en')];
 ---
 <PageLayout title={title} description={description} lang="en" jsonLd={jsonLd} faqs={faqs} showAuthor={true}>
+  <header slot="bandeau">
   <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Money market fund yields after tax: which keeps the most?</h1>
   {/* Réponse en dollars, sans sigle (testeurs naïfs du 2026-11-10, règles 2 et 4) ; chiffres lus dans le moteur. */}
-  <p data-chrome class="mb-3 mt-2 text-navy-700">Money market fund yields after tax depend on your state and income. <strong>Example:</strong> one person in California, $120,000 of taxable income, $50,000 saved. The best money fund keeps <strong>{usd(ca[0].r.net)} a year</strong> after tax; a bank savings account paying {pct(BANK_APY)} a year keeps <strong>{usd(bankCa.net)}</strong>, because California taxes bank interest in full.</p>
+  <p data-chrome class="mt-2 text-navy-700">Money market fund yields after tax depend on your state and income. <strong>Example:</strong> one person in California, $120,000 of taxable income, $50,000 saved. The best money fund keeps <strong>{usd(ca[0].r.net)} a year</strong> after tax; a bank savings account paying {pct(BANK_APY)} a year keeps <strong>{usd(bankCa.net)}</strong>, because California taxes bank interest in full.</p>
+  </header>
   <nav data-chrome aria-label="Where to start" class="mb-3 flex flex-wrap gap-2 text-sm">
     <a href="#find-fund" class="rounded-full border border-accent-300 bg-accent-50 px-3 py-1.5 font-semibold text-accent-800 hover:bg-accent-100">I hold a fund (SPAXX…) →</a>
     <a href="/en/money-market-vs-high-yield-savings/" class="rounded-full border border-accent-300 bg-accent-50 px-3 py-1.5 font-semibold text-accent-800 hover:bg-accent-100">My cash is in a bank →</a>

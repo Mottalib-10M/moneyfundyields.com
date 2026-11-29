@@ -22,9 +22,9 @@ const corpsRendu = Astro.slots.has('default') ? await Astro.slots.render('defaul
 const dateEnHaut = !meneParSimu(`${intro ?? ''} ${ui.reviewedBy} ${AUTHOR_NAME} · ${ui.editorialPolicy} ${resume ?? ''}`, corpsRendu);
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: breadcrumbLabel }]} noindex={noindex} showAuthor={showAuthor} dateEnHaut={dateEnHaut}>
-  <article>
-    <header class="mb-8"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1>{intro && <p class="mt-3 text-lg text-navy-600">{intro}</p>}
+  <header slot="bandeau" class="mb-8"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1>{intro && <p class="mt-3 text-lg text-navy-600">{intro}</p>}
       <p class="mt-4 text-sm text-navy-500">{ui.reviewedBy} <a href={route('about', lang)} class="text-accent-600 hover:underline">{AUTHOR_NAME}</a> · <a href={route('editorial', lang)} class="text-accent-600 hover:underline">{ui.editorialPolicy}</a></p></header>
+  <article>
     {/* §21 : le paragraphe citable vit dans le corps, jamais dans le <header>,
         que les moteurs traitent comme un ornement et que check-seo retire. */}
     {resume && <p class="mb-6 text-navy-700">{resume}</p>}

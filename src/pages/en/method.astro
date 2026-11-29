@@ -13,8 +13,8 @@ const description = 'How Money Fund Yields reads Form N-MFP filings, classifies 
 const sources = src('nmfp', 'nmfp-archive', 'rule-2a7', 'irs-rp', 'irs-niit', 'ftb-ca', 'ftb-ca-rates', 'ny-it201i', 'ct-ps', 'ct-olr', 'nj-git5', 'nj-1040', 'pa-pit', 'il-pub101', 'il-rate', 'fhlb-statute');
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: title, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]} sources={sources}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Data and method</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Data and method</h1>
     <p>The method behind every figure on this site starts from two kinds of public documents: the monthly reports that money market funds file with the Securities and Exchange Commission on Form N-MFP, and the tax schedules and rules published by the IRS and by state tax agencies. This page says how they are read and combined, how fresh they are, and what they cannot tell you.</p>
 
     <h2>Fund data: Form N-MFP, as filed</h2>

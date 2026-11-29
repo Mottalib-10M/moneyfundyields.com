@@ -25,6 +25,15 @@ export function findFund(rows: Row[], q: string): Row | undefined {
   if (x.length < 2) return undefined;
   return rows.find((r) => r.t.toLowerCase() === x) ?? (x.length >= 3 ? rows.find((r) => r.name.toLowerCase().includes(x)) ?? rows.find((r) => r.t.toLowerCase().startsWith(x)) : undefined);
 }
+/** Suggestions under the fund box (combobox, no native <datalist>, MASTERFACTORY 2026-11-28): ticker starts first, then name, 8 at most. */
+export function suggestFunds(rows: Row[], q: string): Row[] {
+  const x = q.trim().toLowerCase();
+  if (!x) return [];
+  const a = rows.filter((r) => r.t.toLowerCase().startsWith(x));
+  const b = rows.filter((r) => !r.t.toLowerCase().startsWith(x) && r.name.toLowerCase().split(/[^a-z0-9]+/).some((w) => w.startsWith(x)));
+  const c = x.length >= 3 ? rows.filter((r) => !a.includes(r) && !b.includes(r) && r.name.toLowerCase().includes(x)) : [];
+  return [...a, ...b, ...c].slice(0, 8);
+}
 const isEtf = (r: Row) => /\bETF\b/.test(r.name);
 const match = (k: string, t: string) => t === 'all' || (t === 'tsy' ? k.startsWith('treasury') : t === 'muni' ? k.endsWith('muni') : k === t);
 
@@ -39,6 +48,8 @@ export default function Comparator({ rows, asOf, methodHref, series, yieldDays =
   // Example fund shown until the reader types theirs: the default cash fund of the largest brokerage (test naïf tour 4).
   const [mineQ, setMineQ] = useState('SPAXX');
   const [myTouched, setMyTouched] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const [active, setActive] = useState(0);
   // Example until the reader changes a box (test naif tour 2: "Highest yield after tax for you" before anything was typed).
   const [touched, setTouched] = useState(false);
   const mine = <T,>(f: (v: T) => void) => (v: T) => { setTouched(true); f(v); };
@@ -55,6 +66,8 @@ export default function Comparator({ rows, asOf, methodHref, series, yieldDays =
   const shown = all ? ranked : ranked.slice(0, 20);
   const best = ranked[0];
   const myRow = findFund(rows, mineQ);
+  const sugg = listOpen ? suggestFunds(rows, mineQ).filter((r) => r.t !== mineQ.trim().toUpperCase()) : [];
+  const pickFund = (r: Row) => { setMyTouched(true); setMineQ(r.t); setListOpen(false); };
   const allRanked = useMemo(() => (type === 'all' ? ranked : rows.map((r) => ({ r, x: afterTax(r, sit) })).sort((p, q) => q.x.afterTaxYield - p.x.afterTaxYield)), [ranked, rows, type]);
   const myPos = myRow ? allRanked.findIndex((z) => z.r.t === myRow.t) : -1;
   const my = myPos >= 0 ? allRanked[myPos] : undefined;
@@ -73,11 +86,28 @@ export default function Comparator({ rows, asOf, methodHref, series, yieldDays =
           <NumberField id="cmp-amt" label="Amount of cash" value={amount} onChange={mine(setAmount)} unit="$" max={50_000_000} />
           {!hasSchedule(state) && !isNoTax(state) && <NumberField id="cmp-sr" label="Your state tax rate" value={other} onChange={setOther} unit="%" max={20} decimals={2} help="Rate on your last dollar of income" />}
           <SelectField id="cmp-type" label="Show only one type of fund (optional)" value={type} onChange={setType} options={TYPES} help="Not sure? Leave “All fund types”" />
-          <div id="find-fund" className="grid grid-rows-subgrid row-span-3 content-start gap-y-0 sm:col-span-2 scroll-mt-24">
+          <div id="find-fund" className="relative grid grid-rows-subgrid row-span-3 content-start gap-y-0 sm:col-span-2 scroll-mt-24">
             <label htmlFor="cmp-my" className="mb-1 block text-sm font-medium text-navy-700">Your fund (optional), to see where it ranks</label>
-            <input id="cmp-my" type="search" list="cmp-my-list" value={mineQ} onChange={(e) => { setMyTouched(true); setMineQ(e.target.value); }} placeholder="Ticker or name, e.g. SPAXX" autoComplete="off"
+            <div className="relative">
+            <input id="cmp-my" type="search" role="combobox" aria-autocomplete="list" aria-expanded={sugg.length > 0} aria-controls="cmp-my-lb" aria-activedescendant={sugg[active] ? `cmp-my-o-${sugg[active].t}` : undefined}
+              value={mineQ} onChange={(e) => { setMyTouched(true); setMineQ(e.target.value); setListOpen(true); setActive(0); }} onFocus={() => setListOpen(true)} onBlur={() => setTimeout(() => setListOpen(false), 120)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowDown') { e.preventDefault(); setListOpen(true); setActive((a) => Math.min(a + 1, Math.max(sugg.length - 1, 0))); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+                else if (e.key === 'Enter' && sugg[active]) { e.preventDefault(); pickFund(sugg[active]); }
+                else if (e.key === 'Escape') setListOpen(false);
+              }}
+              placeholder="Ticker or name, e.g. SPAXX" autoComplete="off" spellCheck={false}
               className="h-12 w-full rounded-lg border border-navy-300 bg-white px-4 text-lg text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20" />
-            <datalist id="cmp-my-list">{rows.map((r) => <option key={r.t} value={r.t}>{r.name}</option>)}</datalist>
+            {sugg.length > 0 && (
+              <ul id="cmp-my-lb" role="listbox" aria-label="Funds in the data" className="absolute left-0 right-0 top-full z-30 mt-1 max-h-80 overflow-auto rounded-lg border border-navy-200 bg-white py-1 shadow-lg">
+                {sugg.map((r, i) => (
+                  <li key={r.t} id={`cmp-my-o-${r.t}`} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); pickFund(r); }} onMouseEnter={() => setActive(i)}
+                    className={`cursor-pointer px-3 py-2 text-sm ${i === active ? 'bg-accent-50 text-accent-800' : 'text-navy-800'}`}><span className="font-semibold tabular-nums">{r.t}</span> · {r.name}</li>
+                ))}
+              </ul>
+            )}
+            </div>
             <p id="cmp-my-help" className="mt-1 text-xs text-navy-500">{myRow ? (!myTouched && mineQ === 'SPAXX' ? `Example only: ${myRow.t}, Fidelity’s cash fund. Type yours, or skip this box` : `Found: ${myRow.t} · ${myRow.name}`) : mineQ.trim() ? 'No fund in the data matches; try the ticker shown in your account' : 'The short code in your brokerage account, like SPAXX or VMFXX'}</p>
           </div>
         </form>

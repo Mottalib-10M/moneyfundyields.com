@@ -18,6 +18,7 @@ const ui = t(lang);
        bas de page et dans dateModified (RECETTE §8.4). À droite, sur la ligne fine du fil
        d'Ariane : seule sur sa ligne, elle laissait ≈ 100 px de blanc (§10.3, check-layout 13). */}
   {dateEnHaut && <p slot="crumb-aside" data-chrome class="ml-auto text-sm text-navy-500">{ui.updatedOn} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, __LT[lang])}</time></p>}
+  <slot name="bandeau" slot="bandeau" />
   <div class="mx-auto max-w-6xl px-4 pb-8 pt-4">
     <slot />
     {/* FAQ (testeurs naïfs du 2026-11-08) : une aide localisée dit que les questions s'ouvrent, et une question

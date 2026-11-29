@@ -14,7 +14,9 @@ const jsonLd = [webApplicationSchema({ name: h1, description, path, lang: 'en' }
 if (faqs.length) jsonLd.push(faqSchema(faqs, 'en'));
 ---
 <PageLayout title={title} description={description} lang="en" jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: crumb }]}>
-  <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1>
-  <p data-chrome class="mb-5 mt-2 text-navy-700">{lede}</p>
+  <header slot="bandeau">
+    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1>
+    <p data-chrome class="mt-2 text-navy-700">{lede}</p>
+  </header>
   <slot />
 </PageLayout>

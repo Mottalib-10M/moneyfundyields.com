@@ -11,8 +11,8 @@ const title = 'Money Fund Yields: Who Publishes It and How It Is Built';
 const description = 'Who publishes Money Fund Yields, why it ranks money market funds after tax from Form N-MFP filings as filed, what it never sells, and how to reach it.';
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Money Fund Yields</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>About Money Fund Yields</h1>
     <p>Money Fund Yields is published by {AUTHOR_NAME}, an independent publisher of calculators built on public data. It answers one question that fund pages leave open: of the yield a money market fund advertises, how much does a given reader keep once federal and state income tax are paid?</p>
     <h2>Why Money Fund Yields exists</h2>
     <p>Yield lists stop at the 7-day yield, and the state tax side of money funds is left to year-end letters that arrive months later. Yet the funds’ own monthly reports to the Securities and Exchange Commission already show what each fund held, and therefore how much of its income a state may tax and whether it passed the 50% test of California, Connecticut and New York. This site reads those reports for every retail share class and puts the yield, the holdings and the tax side on one page. The latest data covers reports filed between {day(META.filedFrom)} and {day(META.filedTo)}.</p>

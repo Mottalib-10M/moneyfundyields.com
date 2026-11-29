@@ -8,8 +8,8 @@ const path = route('contact', lang);
 const description = 'Write to Money Fund Yields about a filed yield that looks wrong, a holding misclassified or a state tax rule that changed. E-mail only; no fund is sold and nothing is passed on.';
 ---
 <PageLayout title="Contact Money Fund Yields: report a figure or a state rule" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path, lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header>
   <article class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>By e-mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no form and no phone line. Nothing you write is passed on to a fund company, a broker or anyone else.</p>
     <h2>Useful messages</h2>
     <ul>

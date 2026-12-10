@@ -131,7 +131,7 @@ export default function AfterTaxCalc({ funds, a, b, alt, pick = true, defState =
       <div data-resultat aria-live="polite" className="rounded-xl bg-accent-50 p-4 sm:p-5">
         <MentionExemple lang="en" touched={example ? {} : { any: true }} />
         <ResultHead r={ra} name={fundA.t} amount={amount} before={`${pct(fundA.y)} before tax`} />
-        <Lines r={ra} rule={rule} name={fundA.t} />
+        <Lines r={ra} rule={rule} name={fundA.t} stateMuni={fundA.k === 'state-muni'} />
         {ranking && <div data-rang className="mt-4 rounded-lg border border-accent-200 bg-white p-3 text-sm text-navy-800">
           <p>Rank <strong className="tabular-nums">{ranking.pos} of {ranking.n}</strong> after tax {example ? 'in this example' : 'for you'}.</p>
           <p className="tabular-nums mt-1">{ranking.pos === 1 ? `No fund in the data keeps more.` : <>The top fund, {ranking.top.f.name} ({ranking.top.f.t}), keeps <strong>{formatMoney(gapShown(ranking.top.r.net, ra.net))} more a year</strong> on {formatMoney(amount)}.</>}</p>
@@ -144,7 +144,7 @@ export default function AfterTaxCalc({ funds, a, b, alt, pick = true, defState =
             : <>{secondName} leaves <strong>{formatMoney(gapShown(second.net, ra.net))}</strong> more a year than {fundA.t}.</>}</p>
           {vsApy && <p className="mb-2 text-sm text-navy-800">Your bank’s {pct(altYield / 100)} APY pays about <strong>{formatMoney(amount * altYield / 100)}</strong> a year with interest left in. A fund’s yield leaves out interest on interest; counted the same way, the bank pays <strong>{formatMoney(second.gross)}</strong>.</p>}
           <ResultHead r={second} name={secondName} small paid={altPaid} amount={amount} before={vsApy ? `${pct(altYield / 100)} APY` : `${pct(fundB ? fundB.y : altYield / 100)} before tax`} />
-          <Lines r={second} rule={rule} name={secondName} paid={altPaid === 'interest' ? 'Interest' : 'Dividends'} bank={vsApy} small />
+          <Lines r={second} rule={rule} name={secondName} paid={altPaid === 'interest' ? 'Interest' : 'Dividends'} bank={vsApy} small stateMuni={fundB?.k === 'state-muni'} />
         </div>}
         <p className="mt-3 text-xs text-navy-600">{dates.length > 1 ? `Yields of ${fundA.t} ${longDate(fundA.yDate)}, ${fundB!.t} ${longDate(fundB!.yDate)}` : `${fundA.t} yield of ${longDate(fundA.yDate)}`}{alt ? `; the ${alt.kind === 'savings' ? 'bank rate' : alt.kind === 'etf' ? 'ETF yield' : 'bill rate'} as typed` : ''}. Estimate, not advice. Nothing you type leaves your browser. <a href={methodHref} className="underline">Method</a></p>
       </div>
@@ -161,13 +161,14 @@ function ResultHead({ r, name, small = false, paid = 'dividends', amount, before
   </div>);
 }
 
-function Lines({ r, rule, name, paid = 'Dividends', small = false, bank = false }: { r: Result; rule: string; name: string; paid?: string; small?: boolean; bank?: boolean }) {
+function Lines({ r, rule, name, paid = 'Dividends', small = false, bank = false, stateMuni = false }: { r: Result; rule: string; name: string; paid?: string; small?: boolean; bank?: boolean; stateMuni?: boolean }) {
   // In dollars, not as a share: "71% state-tax-free" sat next to "Kept 73%" and the two were read as one (test naif tour 2).
   // The rate applies to the taxed part only, and the line says so (test naïf 2026-11-09: « 9,3 % de 1 775 $, ça ne fait pas 48 $ »).
   const freeAmt = formatMoney(r.gross * r.exemptShare);
   const taxed = `${pct(r.stateRate, 2)} on the ${formatMoney(r.stateTaxable)} ${rule === 'unverified' ? 'the state' : r.stateLabel} taxes`;
   // Pourquoi une part échappe à l'État, dit sur place (testeurs naïfs du 2026-11-10 : « je ne sais pas pourquoi »).
-  const free = r.stateTaxable <= 0.5 ? `none: all ${formatMoney(r.gross)}, earned on U.S. government debt, is free of ${r.stateLabel} tax` : `${r.stateLabel} taxes only ${formatMoney(r.stateTaxable)} of it, at ${pct(r.stateRate, 2)}; the other ${freeAmt}, earned on U.S. government debt, is free of state tax`;
+  // A single-state municipal fund is exempt at home because of its state's own debt, not U.S. government debt.
+  const free = r.stateTaxable <= 0.5 ? `none: all ${formatMoney(r.gross)}, earned on ${stateMuni ? `${r.stateLabel} municipal` : 'U.S. government'} debt, is free of ${r.stateLabel} tax` : `${r.stateLabel} taxes only ${formatMoney(r.stateTaxable)} of it, at ${pct(r.stateRate, 2)}; the other ${freeAmt}, earned on U.S. government debt, is free of state tax`;
   const note = rule === 'none' ? 'none: no state income tax' : bank ? `${taxed}: bank interest is taxed in full`
     : rule === 'fifty' ? (r.fifty === 'fails' ? `${taxed}: the fund missed the 50% rule, so all of it is taxed` : free)
     : rule === 'unverified' ? (r.stateTaxable <= 0.5 ? `none: all ${formatMoney(r.gross)} assumed free of state tax` : `${taxed}; the other ${freeAmt} assumed free of it`) : free;

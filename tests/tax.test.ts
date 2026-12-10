@@ -22,7 +22,7 @@ describe('brackets (IRS Rev. Proc. 2025-32, 2026)', () => {
     expect(stateRate({ state: 'CA', filing: 'single', income: 1_200_000 })).toBeCloseTo(0.133, 10);
   });
   it('New York City adds 3.876% to a single filer above 50,000', () => {
-    expect(stateRate({ state: 'NY', filing: 'single', income: 100000, nyc: true })).toBeCloseTo(0.06 + 0.03876, 10);
+    expect(stateRate({ state: 'NY', filing: 'single', income: 100000, nyc: true })).toBeCloseTo(0.059 + 0.03876, 10);
   });
   it('no-tax state and unknown state', () => {
     expect(stateRate({ state: 'TX', filing: 'single', income: 100000 })).toBe(0);
@@ -58,7 +58,7 @@ describe('state exemption rules', () => {
     const ca = afterTax(caMuni, { amount: 50000, state: 'CA', filing: 'joint', income: 200000 });
     expect(ca.fedTax).toBe(0); expect(ca.stateTax).toBe(0); expect(ca.net).toBeCloseTo(1000, 6);
     const ny = afterTax(caMuni, { amount: 50000, state: 'NY', filing: 'joint', income: 200000 });
-    expect(ny.stateTax).toBeCloseTo(1000 * 0.06, 6);
+    expect(ny.stateTax).toBeCloseTo(1000 * 0.059, 6);
   });
   it('Texas resident pays federal tax only', () => {
     const r = afterTax(govt, { amount: 100000, state: 'TX', filing: 'single', income: 300000 });

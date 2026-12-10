@@ -1,0 +1,26 @@
+[
+ {
+  "page": "/en/us-government-obligations-percentage/",
+  "chiffre": "Pourcentages U.S. government obligations 2026 (VMFXX, VMRXX, VUSXX et autres fonds cités)",
+  "source": "Vanguard usgo-012027.pdf, suppléments fiscaux Fidelity et Schwab",
+  "relireLe": "2027-02-15"
+ },
+ {
+  "page": "/en/new-york/",
+  "chiffre": "Taux NY 2027",
+  "source": "NY DTF, IT-2105-I (2027)",
+  "relireLe": "2027-01-15"
+ },
+ {
+  "page": "/en/",
+  "chiffre": "Tranches fédérales 2027 dans le moteur (Rev. Proc. 2026-35) : basculer le calculateur pour les revenus 2027",
+  "source": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/en/",
+  "chiffre": "Mise à jour mensuelle N-MFP (rapports de fin décembre 2026) et taux des bons du Trésor",
+  "source": "SEC EDGAR N-MFP3 et DERA N-MFP data sets ; home.treasury.gov daily Treasury bill rates",
+  "relireLe": "2027-01-11"
+ }
+]

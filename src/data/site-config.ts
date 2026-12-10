@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-07';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of money market fund yield and after-tax calculators built on the funds’ monthly reports to the SEC (the U.S. markets regulator)"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes Money Fund Yields. We read the Form N-MFP reports that money market funds file with the Securities and Exchange Commission, take each share class's 7-day net yield and each fund's holdings as filed, and work out what the yield is worth after federal and state income tax, including the 50% quarter-end test of California, Connecticut and New York. For now each update is run by hand when a new month of reports has been filed; there is no automatic update. We are not an investment adviser, we do not sell funds and we ask for no e-mail."};

@@ -1,5 +1,5 @@
 /** After-tax yield of a money market fund for a US resident. Pure functions, no network.
- *  Parameters: src/data/params-2026.json (federal 2026 brackets, state 2025 schedules, state rules). */
+ *  Parameters: src/data/params-2026.json (federal 2026 brackets, NY 2026 and other state 2025 schedules, state rules). */
 import P from '../../data/params-2026.json';
 
 export type Kind = 'treasury-only' | 'treasury' | 'government' | 'prime' | 'muni' | 'state-muni';

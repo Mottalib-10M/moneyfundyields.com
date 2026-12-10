@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev --port 5833",
+    "prebuild": "node scripts/date-maj.mjs",
     "build": "astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist",
     "preview": "astro preview --port 5833",
     "astro": "astro",

@@ -24,8 +24,8 @@ const out = afterTax(swv, s(true)), outT = afterTax(vus, s(true));
 ---
 <ToolPage id="new-york" title={title} description={description} crumb="New York"
   h1="New York money market fund tax: state, city and the 50% rule"
-  lede={`New York money market fund tax, state and city, spares the part of a dividend earned on U.S. obligations only if the fund held at least half its assets in them at every quarter end. Yields as filed for ${YIELD_DAYS}, holdings as of ${day(META.month)}, New York State and City rates for tax year 2025. Not tax or investment advice.`}
-  faqs={faqs} related={related('fifty-percent-rule', 'fund-vyfxx', 'spaxx-vs-vmfxx')} sources={src('ny-it201i', 'nmfp', 'irs-rp', 'irs-niit')}>
+  lede={`New York money market fund tax, state and city, spares the part of a dividend earned on U.S. obligations only if the fund held at least half its assets in them at every quarter end. Yields as filed for ${YIELD_DAYS}, holdings as of ${day(META.month)}, New York State and City rates for tax year 2026. Not tax or investment advice.`}
+  faqs={faqs} related={related('fifty-percent-rule', 'fund-vyfxx', 'spaxx-vs-vmfxx')} sources={src('ny-it2105i', 'ny-it201i', 'nmfp', 'irs-rp', 'irs-niit')}>
   <AfterTaxCalc client:load funds={PAGE_FUNDS} a="VUSXX" b="VYFXX" methodHref={METHOD} defState="NY" id="c-ny" />
   <div class="prose prose-slate mt-10 max-w-none">
     <h2>New York State and City tax on the same fund dividend, one exemption</h2>

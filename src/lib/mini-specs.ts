@@ -29,7 +29,7 @@ const SPECS: Record<string, MiniSpec> = {
   },
   letter: {
     title: 'What the tax letter percentage is worth', cta: 'Use your letter in the full calculator',
-    inputs: [{ id: 'd', label: 'Dividends from the fund this year', def: 2000, unit: '$', max: 10_000_000 }, { id: 'p', label: 'Share from U.S. obligations', def: 59.87, unit: '%', max: 100, decimals: 2 }, { id: 's', label: 'Your state tax rate', def: 9.3, unit: '%', max: 20, decimals: 2 }],
+    inputs: [{ id: 'd', label: 'Dividends from the fund this year', def: 2000, unit: '$', max: 10_000_000 }, { id: 'p', label: 'Share from U.S. obligations', def: 66.61, unit: '%', max: 100, decimals: 2 }, { id: 's', label: 'Your state tax rate', def: 9.3, unit: '%', max: 20, decimals: 2 }],
     run: (v) => {
       const sub = (v.d * v.p) / 100;
       return { head: ['Amount to subtract on your state return', usd(sub)],

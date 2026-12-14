@@ -220,7 +220,7 @@ T['fr'] = dict(
     <LegalIdentity lang={lang} />
     <p>Pour toute question relative à vos données : «MAIL». Aucun délégué à la protection des données n’a été désigné, les conditions de l’article 37 du RGPD n’étant pas réunies.</p>
     <h2>2. Vos saisies restent dans votre navigateur</h2>
-    <p>Les calculs du site sont exécutés par votre navigateur. Les montants, dates et situations que vous saisissez <strong>ne sont transmis à aucun serveur</strong>, ne sont enregistrés nulle part et ne sont rattachés à aucun identifiant. Le site ne demande ni compte, ni nom, ni adresse électronique. Un lien de partage reprend vos saisies dans l’adresse de la page : ne le transmettez qu’aux personnes de votre choix.</p>
+    <p>Les calculs du site sont exécutés par votre navigateur. Les montants, dates et situations que vous saisissez <strong>ne sont transmis à aucun serveur</strong>, ne sont rattachés à aucun identifiant et restent dans votre navigateur, qui peut les retenir d’une page à l’autre. Le site ne demande ni compte, ni nom, ni adresse électronique. Un lien de partage reprend vos saisies dans l’adresse de la page : ne le transmettez qu’aux personnes de votre choix.</p>
     <h2>3. Traitements réalisés</h2>
     <h3>Journaux de connexion de l’hébergeur</h3>
     <p>L’hébergeur enregistre, à chaque requête, l’adresse IP, la date et l’heure, la page demandée, le navigateur et la page de provenance. Finalité : sécurité du service et diagnostic des pannes. Base juridique : «B». Durée : celle de la politique de l’hébergeur.</p>
@@ -268,7 +268,7 @@ T['fr'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, sans cookie</h2><p>La stabilité des pages est mesurée avec Microsoft Clarity en mode sans cookie : Clarity ne dépose aucun cookie, chaque page vue reçoit un identifiant à usage unique, le contenu des pages et vos saisies sont masqués. Bloquer <code>clarity.ms</code> l’arrête.</p></>)}
     <h2>Vos saisies</h2>
-    <p>Les calculs se font dans votre navigateur : ce que vous saisissez n’est envoyé à aucun serveur et disparaît à la fermeture de la page.</p>
+    <p>Les calculs se font dans votre navigateur : ce que vous saisissez n’est envoyé à aucun serveur ; le navigateur peut le retenir d’une page à l’autre, et l’effacement des données du site le supprime.</p>
     <p>Une question : «MAIL». Mise à jour : {LAST_UPDATED}.</p>""",
     terms_h2='Données personnelles et cookies',
     terms_sec="""    {GA4_ID ? (<p>Les saisies des calculateurs ne quittent pas votre navigateur. Le site dépose des cookies de mesure d’audience Google Analytics (<code>_ga</code>, <code>_ga_«ID»</code>, 13 mois au plus), sans publicité{CLARITY_ID && ' ; la stabilité des pages est mesurée avec Microsoft Clarity, sans cookie'}. Détails, base juridique et moyens de vous y opposer : <a href={route('privacy', lang)}>politique de confidentialité</a> et page <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Les saisies des calculateurs ne quittent pas votre navigateur et le site ne dépose aucun cookie{CLARITY_ID && ' ; la stabilité des pages est mesurée de façon anonyme avec Microsoft Clarity, sans cookie'}. Voir la <a href={route('privacy', lang)}>politique de confidentialité</a> et la page <a href={route('cookies', lang)}>cookies</a>.</p>)}""",
@@ -309,7 +309,7 @@ T['en'] = dict(
     <LegalIdentity lang={lang} />
     <p>For any question about your data: «MAIL». No data protection officer has been appointed, as the conditions of Article 37 GDPR are not met.</p>
     <h2>2. What you type stays in your browser</h2>
-    <p>The site’s calculations run in your browser. The amounts, dates and circumstances you enter <strong>are sent to no server</strong>, are stored nowhere and are linked to no identifier. The site asks for no account, name or email address. A share link carries your inputs in the page address: only send it to people you choose.</p>
+    <p>The site’s calculations run in your browser. The amounts, dates and circumstances you enter <strong>are sent to no server</strong>, are linked to no identifier and stay in your browser, which may remember them from one page to the next. The site asks for no account, name or email address. A share link carries your inputs in the page address: only send it to people you choose.</p>
     <h2>3. Processing carried out</h2>
     <h3>Host access logs</h3>
     <p>For each request the host records the IP address, date and time, the page requested, the browser and the referring page. Purpose: security of the service and fault diagnosis. Legal basis: «B». Retention: as set by the host’s own policy.</p>
@@ -357,7 +357,7 @@ T['en'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, cookie-free</h2><p>Page stability is monitored with Microsoft Clarity in cookie-free mode: Clarity sets no cookies, each page view gets a single-use identifier, and page content and your inputs are masked. Blocking <code>clarity.ms</code> stops it.</p></>)}
     <h2>What you type</h2>
-    <p>Calculations run in your browser: what you enter is sent to no server and is gone when you close the page.</p>
+    <p>Calculations run in your browser: what you enter is sent to no server; your browser may remember it from one page to the next, and clearing the site’s data removes it.</p>
     <p>Questions: «MAIL». Last updated: {LAST_UPDATED}.</p>""",
     terms_h2='Personal data and cookies',
     terms_sec="""    {GA4_ID ? (<p>What you type in the calculators stays in your browser. The site sets Google Analytics audience measurement cookies (<code>_ga</code>, <code>_ga_«ID»</code>, 13 months at most), with no advertising{CLARITY_ID && '; page stability is monitored with Microsoft Clarity, cookie-free'}. Details, legal basis and how to object: <a href={route('privacy', lang)}>privacy policy</a> and <a href={route('cookies', lang)}>cookies</a> page.</p>) : (<p>What you type in the calculators stays in your browser and the site sets no cookies{CLARITY_ID && '; page stability is monitored anonymously with Microsoft Clarity, cookie-free'}. See the <a href={route('privacy', lang)}>privacy policy</a> and the <a href={route('cookies', lang)}>cookies</a> page.</p>)}""",
@@ -398,7 +398,7 @@ T['de'] = dict(
     <LegalIdentity lang={lang} />
     <p>Fragen zu Ihren Daten: «MAIL». Ein Datenschutzbeauftragter ist nicht benannt, da die Voraussetzungen des Art. 37 DSGVO nicht vorliegen.</p>
     <h2>2. Ihre Eingaben bleiben im Browser</h2>
-    <p>Die Berechnungen laufen in Ihrem Browser. Beträge, Daten und Angaben zu Ihrer Situation <strong>werden an keinen Server übertragen</strong>, nirgends gespeichert und keiner Kennung zugeordnet. Die Seite verlangt weder Konto noch Namen noch E-Mail-Adresse. Ein Teilen-Link enthält Ihre Eingaben in der Adresse der Seite: Geben Sie ihn nur an Personen Ihrer Wahl weiter.</p>
+    <p>Die Berechnungen laufen in Ihrem Browser. Beträge, Daten und Angaben zu Ihrer Situation <strong>werden an keinen Server übertragen</strong>, keiner Kennung zugeordnet und bleiben in Ihrem Browser, der sie sich von Seite zu Seite merken kann. Die Seite verlangt weder Konto noch Namen noch E-Mail-Adresse. Ein Teilen-Link enthält Ihre Eingaben in der Adresse der Seite: Geben Sie ihn nur an Personen Ihrer Wahl weiter.</p>
     <h2>3. Verarbeitungen</h2>
     <h3>Server-Logs des Hosters</h3>
     <p>Der Hoster speichert bei jedem Abruf IP-Adresse, Datum und Uhrzeit, die abgerufene Seite, den Browser und die verweisende Seite. Zweck: Sicherheit des Dienstes und Fehlerdiagnose. Rechtsgrundlage: «B». Dauer: nach den Richtlinien des Hosters.</p>
@@ -446,7 +446,7 @@ T['de'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, ohne Cookies</h2><p>Die Stabilität der Seiten wird mit Microsoft Clarity im cookiefreien Modus gemessen: Clarity setzt keine Cookies, jeder Seitenaufruf erhält eine Einmal-Kennung, Seiteninhalt und Ihre Eingaben sind maskiert. Wer <code>clarity.ms</code> blockiert, stoppt die Messung.</p></>)}
     <h2>Ihre Eingaben</h2>
-    <p>Die Berechnungen laufen in Ihrem Browser: Was Sie eingeben, geht an keinen Server und ist nach dem Schließen der Seite verschwunden.</p>
+    <p>Die Berechnungen laufen in Ihrem Browser: Was Sie eingeben, geht an keinen Server; Ihr Browser kann es sich von Seite zu Seite merken, und beim Löschen der Websitedaten verschwindet es.</p>
     <p>Fragen: «MAIL». Stand: {LAST_UPDATED}.</p>""",
     terms_h2='Datenschutz und Cookies',
     terms_sec="""    {GA4_ID ? (<p>Ihre Eingaben in den Rechnern verlassen Ihren Browser nicht. Die Seite setzt Cookies der Reichweitenmessung von Google Analytics (<code>_ga</code>, <code>_ga_«ID»</code>, höchstens 13 Monate), ohne Werbung{CLARITY_ID && '; die Stabilität der Seiten wird mit Microsoft Clarity ohne Cookies gemessen'}. Einzelheiten, Rechtsgrundlage und Widerspruch: <a href={route('privacy', lang)}>Datenschutzerklärung</a> und Seite <a href={route('cookies', lang)}>Cookies</a>.</p>) : (<p>Ihre Eingaben in den Rechnern verlassen Ihren Browser nicht, und die Seite setzt keine Cookies{CLARITY_ID && '; die Stabilität der Seiten wird anonym mit Microsoft Clarity ohne Cookies gemessen'}. Siehe <a href={route('privacy', lang)}>Datenschutzerklärung</a> und Seite <a href={route('cookies', lang)}>Cookies</a>.</p>)}""",
@@ -487,7 +487,7 @@ T['es'] = dict(
     <LegalIdentity lang={lang} />
     <p>Para cualquier pregunta sobre sus datos: «MAIL». No se ha designado delegado de protección de datos, al no darse las condiciones del artículo 37 del RGPD.</p>
     <h2>2. Lo que introduce se queda en su navegador</h2>
-    <p>Los cálculos se ejecutan en su navegador. Los importes, fechas y circunstancias que introduce <strong>no se envían a ningún servidor</strong>, no se guardan en ningún sitio y no se asocian a ningún identificador. El sitio no pide cuenta, nombre ni correo electrónico. Un enlace para compartir incluye sus datos en la dirección de la página: compártalo solo con quien usted elija.</p>
+    <p>Los cálculos se ejecutan en su navegador. Los importes, fechas y circunstancias que introduce <strong>no se envían a ningún servidor</strong>, no se asocian a ningún identificador y se quedan en su navegador, que puede recordarlos de una página a otra. El sitio no pide cuenta, nombre ni correo electrónico. Un enlace para compartir incluye sus datos en la dirección de la página: compártalo solo con quien usted elija.</p>
     <h2>3. Tratamientos realizados</h2>
     <h3>Registros del alojamiento</h3>
     <p>El proveedor de alojamiento registra en cada petición la dirección IP, la fecha y la hora, la página solicitada, el navegador y la página de procedencia. Finalidad: seguridad del servicio y diagnóstico de averías. Base jurídica: «B». Plazo: el de la política del proveedor.</p>
@@ -535,7 +535,7 @@ T['es'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, sin cookies</h2><p>La estabilidad de las páginas se mide con Microsoft Clarity en modo sin cookies: Clarity no instala cookies, cada página vista recibe un identificador de un solo uso y el contenido y sus datos quedan ocultos. Bloquear <code>clarity.ms</code> la detiene.</p></>)}
     <h2>Lo que introduce</h2>
-    <p>Los cálculos se hacen en su navegador: lo que introduce no se envía a ningún servidor y desaparece al cerrar la página.</p>
+    <p>Los cálculos se hacen en su navegador: lo que introduce no se envía a ningún servidor; el navegador puede recordarlo de una página a otra y se elimina al borrar los datos del sitio.</p>
     <p>Preguntas: «MAIL». Última actualización: {LAST_UPDATED}.</p>""",
     terms_h2='Datos personales y cookies',
     terms_sec="""    {GA4_ID ? (<p>Lo que introduce en las calculadoras no sale de su navegador. El sitio instala cookies de medición de audiencia de Google Analytics (<code>_ga</code>, <code>_ga_«ID»</code>, 13 meses como máximo), sin publicidad{CLARITY_ID && '; la estabilidad de las páginas se mide con Microsoft Clarity, sin cookies'}. Detalles, base jurídica y cómo oponerse: <a href={route('privacy', lang)}>política de privacidad</a> y página de <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Lo que introduce en las calculadoras no sale de su navegador y el sitio no instala cookies{CLARITY_ID && '; la estabilidad de las páginas se mide de forma anónima con Microsoft Clarity, sin cookies'}. Véase la <a href={route('privacy', lang)}>política de privacidad</a> y la página de <a href={route('cookies', lang)}>cookies</a>.</p>)}""",
@@ -576,7 +576,7 @@ T['nl'] = dict(
     <LegalIdentity lang={lang} />
     <p>Vragen over uw gegevens: «MAIL». Er is geen functionaris voor gegevensbescherming aangesteld, omdat niet aan de voorwaarden van artikel 37 AVG is voldaan.</p>
     <h2>2. Uw invoer blijft in uw browser</h2>
-    <p>De berekeningen draaien in uw browser. Bedragen, data en omstandigheden die u invult <strong>worden naar geen enkele server gestuurd</strong>, nergens opgeslagen en aan geen enkele identificatie gekoppeld. De site vraagt geen account, naam of e-mailadres. Een deellink bevat uw invoer in het adres van de pagina: stuur hem alleen naar mensen die u kiest.</p>
+    <p>De berekeningen draaien in uw browser. Bedragen, data en omstandigheden die u invult <strong>worden naar geen enkele server gestuurd</strong>, aan geen enkele identificatie gekoppeld en blijven in uw browser, die ze van pagina tot pagina kan onthouden. De site vraagt geen account, naam of e-mailadres. Een deellink bevat uw invoer in het adres van de pagina: stuur hem alleen naar mensen die u kiest.</p>
     <h2>3. Verwerkingen</h2>
     <h3>Serverlogs van de host</h3>
     <p>De host legt bij elk verzoek het IP-adres, de datum en tijd, de opgevraagde pagina, de browser en de verwijzende pagina vast. Doel: beveiliging van de dienst en storingsonderzoek. Grondslag: «B». Bewaartermijn: volgens het beleid van de host.</p>
@@ -624,7 +624,7 @@ T['nl'] = dict(
     </>)}
     {CLARITY_ID && (<><h2>Microsoft Clarity, zonder cookies</h2><p>De stabiliteit van de pagina’s wordt gemeten met Microsoft Clarity in de modus zonder cookies: Clarity plaatst geen cookies, elke paginaweergave krijgt een eenmalige code en de inhoud en uw invoer worden afgeschermd. Wie <code>clarity.ms</code> blokkeert, stopt de meting.</p></>)}
     <h2>Wat u invult</h2>
-    <p>De berekeningen gebeuren in uw browser: wat u invult gaat naar geen enkele server en is weg zodra u de pagina sluit.</p>
+    <p>De berekeningen gebeuren in uw browser: wat u invult gaat naar geen enkele server; uw browser kan het van pagina tot pagina onthouden, en als u de sitegegevens wist, is het weg.</p>
     <p>Vragen: «MAIL». Laatst bijgewerkt: {LAST_UPDATED}.</p>""",
     terms_h2='Persoonsgegevens en cookies',
     terms_sec="""    {GA4_ID ? (<p>Wat u in de rekenhulpen invult, verlaat uw browser niet. De site plaatst cookies voor bezoekersmeting van Google Analytics (<code>_ga</code>, <code>_ga_«ID»</code>, hoogstens 13 maanden), zonder advertenties{CLARITY_ID && '; de stabiliteit van de pagina’s wordt gemeten met Microsoft Clarity, zonder cookies'}. Details, grondslag en bezwaar: <a href={route('privacy', lang)}>privacyverklaring</a> en pagina <a href={route('cookies', lang)}>cookies</a>.</p>) : (<p>Wat u in de rekenhulpen invult, verlaat uw browser niet en de site plaatst geen cookies{CLARITY_ID && '; de stabiliteit van de pagina’s wordt anoniem gemeten met Microsoft Clarity, zonder cookies'}. Zie de <a href={route('privacy', lang)}>privacyverklaring</a> en de pagina <a href={route('cookies', lang)}>cookies</a>.</p>)}""",

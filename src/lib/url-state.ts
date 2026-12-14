@@ -21,17 +21,12 @@ export function num(sp: URLSearchParams, key: string, def: number): number {
 }
 export function str(sp: URLSearchParams, key: string, def: string): string { return sp.get(key) ?? def; }
 
-let interacted = false;
-if (typeof window !== 'undefined') {
-  const mark = () => { interacted = true; };
-  // Saisie, choix ou clic sur un bouton du calculateur : avant cela, la barre d'adresse reste
-  // exactement l'URL de la page (sitemap, canonical, barre finale). check-url-propre.mjs.
-  for (const t of ['input', 'change', 'click', 'keydown']) document.addEventListener(t, mark, { once: true, capture: true });
-}
-export function updateURL(params: Record<string, string | number | boolean | undefined>): void {
-  if (!interacted || typeof window === 'undefined') return;
-  const enc = encodeState(params);
-  // Appel sur le prototype : un outil de mesure (Clarity) qui surveille history.replaceState
-  // ne voit pas ce changement, et les valeurs saisies ne quittent donc pas le navigateur.
-  History.prototype.replaceState.call(window.history, null, '', `${window.location.pathname}${enc ? '?' + enc : ''}`);
+/** La saisie reste en mémoire, jamais dans l'adresse (2026-12-14) : Google Analytics et Clarity envoient l'adresse
+ *  complète. Un lien entrant « ?x=… » reste lu par readParams. Ne pas remettre replaceState ici. */
+let etat = '';
+export function updateURL(params: Record<string, string | number | boolean | undefined>): void { etat = encodeState(params); }
+/** Lien partageable avec les valeurs saisies, construit seulement quand le visiteur le copie. */
+export function lienPartage(): string {
+  const { origin, pathname, search } = window.location;
+  return `${origin}${pathname}${etat ? '?' + etat : search}`;
 }

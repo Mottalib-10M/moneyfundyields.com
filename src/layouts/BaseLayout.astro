@@ -31,6 +31,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -84,7 +85,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
     {GA4_ID && CONSENT_MODE === 'none' && (<>
       <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted'});`} />
       <script is:inline set:html={`window.__differer('https://www.googletagmanager.com/gtag/js?id=${GA4_ID}');`} />
-      <script is:inline set:html={`gtag('js',new Date());gtag('config','${GA4_ID}',{anonymize_ip:true,page_location:location.origin+location.pathname,cookie_expires:33696000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});`} />
+      <script is:inline set:html={`gtag('set',{page_location:location.origin+location.pathname,page_referrer:document.referrer.split('?')[0]});gtag('js',new Date());gtag('config','${GA4_ID}',{anonymize_ip:true,page_location:location.origin+location.pathname,cookie_expires:33696000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});`} />
     </>)}
     {/* Régimes 'opt-in' / 'notice' (anciens) : GA4 suit le choix enregistré dans consent-choice. */}
     {GA4_ID && CONSENT_MODE !== 'none' && (<>
@@ -99,7 +100,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
          donne un identifiant par page vue et ne relie pas les sessions. Mesure technique et
          anonyme de la stabilité (erreurs, performances, clics inopérants), contenu masqué. */}
     {CLARITY_ID && CONSENT_MODE === 'none' && (
-      <script is:inline set:html={`(function(){window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.__differer('https://www.clarity.ms/tag/${CLARITY_ID}');})();`} />
+      <script is:inline set:html={`(function(){if(location.search)return;window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});window.__differer('https://www.clarity.ms/tag/${CLARITY_ID}');})();`} />
     )}
     {/* Régimes 'opt-in' / 'notice' (anciens) : Clarity ne se charge qu'avec un choix favorable
          (ou par défaut en 'notice'). Sans cela, seule une file d'attente vide existe. */}
